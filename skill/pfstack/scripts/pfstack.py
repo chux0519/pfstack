@@ -17,8 +17,16 @@ TEMPLATES = REPO / 'templates'
 PLACEHOLDER = re.compile(r'<(?:project|[a-z][a-z /.,()-]{2,60})>')
 
 
+JUNK_DIRS = {'__pycache__', '.pytest_cache', '.mypy_cache'}
+JUNK_NAMES = {'.DS_Store'}
+JUNK_SUFFIXES = {'.pyc', '.pyo'}
+
+
 def template_files():
-    return sorted(p for p in TEMPLATES.rglob('*') if p.is_file())
+    # Local caches (e.g. from running a template tool) are never part of the templates.
+    return sorted(p for p in TEMPLATES.rglob('*') if p.is_file()
+                  and not JUNK_DIRS.intersection(p.relative_to(TEMPLATES).parts)
+                  and p.name not in JUNK_NAMES and p.suffix not in JUNK_SUFFIXES)
 
 
 def init(target: Path, dry: bool) -> int:
