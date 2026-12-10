@@ -28,9 +28,10 @@ Then, in any project, say **`/pfstack`** (or "set up pfstack in this project").
 | Coordinator (the main session) | Talks with the user, writes plans and acceptance criteria, reviews every diff and screenshot, merges, releases; owns shared resources (simulators, devices, production deploys) | Edit the same code an implementer is writing |
 | Implementer (a worker: a separate agent in its own terminal) | One task, one branch, one worktree; codes to the plan, runs the lowest evidence tier itself, writes implementation notes | Launch nested agents, touch shared resources, widen the scope, merge or release |
 
-- **Model by difficulty:** mechanical work (renames, copy, renders, test updates, verification runs) → a fast,
-  cheap model; cross-cutting design, concurrency, protocols, security, native platform work → the strongest
-  model. The plan states the choice.
+- **Model by difficulty:** the default worker is pi + Muse Ember 1.1 (implementation, copy, renders, test
+  updates, verification runs); cross-cutting design, concurrency, protocols, security, native platform work →
+  Claude Code + Opus 5.5; the hardest problems → Claude Code + Fable 5.2. The coordinator chooses per task
+  and the plan states the choice (`tool/spawn_worker.sh <name> <worktree> [pi|opus|fable]`).
 - **Machine load is capped:** at most 2 workers and 1 simulator at a time; heavy commands under `nice -n 10`;
   caches and temp files on the big disk.
 - **Workers are parented to the live session address**, never a copied old one.

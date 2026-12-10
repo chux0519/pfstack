@@ -7,8 +7,10 @@ Practices: pfstack (potafree stack). Read this file first; details live in the l
   and screenshot, merges, releases. Owns shared resources: <simulators / devices / production deploys>.
 - **Implementers** (workers in hc): one task = one branch = one worktree = one writer. They code, run tier A,
   write implementation notes. They never launch other agents, touch shared resources, merge or release.
-- Launch: `tool/spawn_worker.sh <name> <worktree> [sonnet]`. Model by difficulty: mechanical work → a fast
-  model; design, concurrency, protocol, security, native → the strongest model. State the choice in the plan.
+- Launch: `tool/spawn_worker.sh <name> <worktree> [pi|opus|fable]`. Model by difficulty: the default worker is
+  **pi + Muse Ember 1.1** (most implementation, copy, renders, tests, verification runs); hard cross-cutting
+  design, concurrency, protocol, security or native work → **Claude Code + Opus 5.5**; the hardest → **Claude
+  Code + Fable 5.2**. The coordinator picks per task and states the choice in the plan.
 - Machine load: at most 2 workers and 1 <simulator>; heavy commands run with `nice -n 10`.
 
 ## Never lose work
