@@ -1,0 +1,9 @@
+{
+  "name": "milestone-walkthrough-scripts",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "mermaid": "^11.4.0",
+    "playwright-core": "^1.50.0"
+  }
+}
